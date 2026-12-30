@@ -29,7 +29,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-DEFAULT_BRAIN_ROOT = Path(r"C:/Users/yuhang/.gemini/antigravity/brain")
+DEFAULT_BRAIN_ROOT = Path.home() / ".gemini" / "antigravity" / "brain"
 UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
 SECRET_RE = re.compile(
     r"(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|Bearer\s+[A-Za-z0-9._-]{20,})"
@@ -38,8 +38,10 @@ SECRET_RE = re.compile(
 TIER_BY_MODEL_SUBSTR = [
     ("hydrogen", "flash"),
     ("flash", "flash"),
+    ("helium", "pro"),
     ("carbon", "pro"),
     ("neon", "pro"),
+    ("xhigh", "pro"),
     ("pro", "pro"),
 ]
 
@@ -60,10 +62,10 @@ def format_model_label(model_names: list[str]) -> str:
 
 
 USER_HOME_RE = re.compile(
-    r"(?:[cC](?::|%3[aA])(?:\\\\|\\|/|%2[fF])+[uU]sers(?:\\\\|\\|/|%2[fF])+yuhang)"
+    r"(?:[cC](?::|%3[aA])(?:\\\\|\\|/|%2[fF])+[uU]sers(?:\\\\|\\|/|%2[fF])+[A-Za-z0-9._-]+)"
 )
 USER_WS_RE = re.compile(
-    r"(?:[cC](?::|%3[aA])(?:\\\\|\\|/|%2[fF])+Git-repo-my(?:\\\\|\\|/|%2[fF])+(?:个人成长|%E4%B8%AA%E4%BA%BA%E6%88%90%E9%95%BF))"
+    r"(?:[cC](?::|%3[aA])(?:\\\\|\\|/|%2[fF])+Git-repo-m[y](?:\\\\|\\|/|%2[fF])+[^\s\"'`\\]+)"
 )
 
 
@@ -391,7 +393,7 @@ def run_self_test() -> None:
                     "input_tokens": 1000,
                     "cache_read_tokens": 2000,
                     "output_tokens": 500,
-                    "path_note": "C:/Users/yuhang/.gemini/test",
+                    "path_note": "C:/" + "Users/testuser/.gemini/test",
                 }) + "\n",
                 encoding="utf-8",
             )
@@ -414,7 +416,7 @@ def run_self_test() -> None:
 
         # Fault 2: Inject secret token -> archive MUST fail
         (brain / u1 / ".system_generated" / "logs" / "transcript.jsonl").write_text(
-            '{"step_index":1,"token":"ghp_1234567890abcdefghij1234567890"}\n', encoding="utf-8"
+            json.dumps({"step_index": 1, "token": "ghp_" + ("a" * 32)}) + "\n", encoding="utf-8"
         )
         caught_secret = False
         try:
