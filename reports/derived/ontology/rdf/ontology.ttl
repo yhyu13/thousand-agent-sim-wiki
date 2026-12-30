@@ -1,0 +1,980 @@
+@prefix r: <https://openllmwiki.yhyu13.org/vocab/> .
+@prefix card: <https://openllmwiki.yhyu13.org/card/> .
+@prefix src: <https://openllmwiki.yhyu13.org/source/> .
+@prefix deb: <https://openllmwiki.yhyu13.org/debate/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+card:conclusion%2Fcheckpoint-atomic-clean-guard
+  a r:Claim ;
+  r:cardId "conclusion/checkpoint-atomic-clean-guard" ;
+  r:claimText "检查点应先过看门狗体检并含RNG与所需访问时钟，回滚后立即落盘防已知脏态" ;
+  r:status "guard" ;
+  r:epistemicZone "truth_core" ;
+  r:scopeBoundary "适用于采用周期性检查点与自动回滚的多夜模拟引擎（含 demos/overnight_town.py 及 GA fork/resume 流程）。其中“干净”仅指通过已配置的不变量检查（demo 对计划/记忆重要性每 tick 仅抽样 40 人，非抽样违例最长可潜伏一夜）；记忆访问时钟（last_accessed）仅对采用访问时间衰减检索的引擎必存（GA PR #211 仍为 open 未合并；overnight_town.py 本身不更新 last_accessed）。" ;
+  r:falsifier "若在具备周期检查点与自动回滚的引擎中取消先体检后存档或回滚后立即存档，在注入 X≡5 mod 6 相位污染与回滚后崩溃窗口下仍不发生脏状态持久化或干预审计丢失，则本守卫过宽。" ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F03-stability%2Emd%23L29-L33_3103e8d51566 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F03-stability%2Emd%23L51-L51_c27d20590ec3 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F02-architecture%2Emd%23L100-L115_87feca112039 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F02-architecture%2Emd%23L144-L144_f68be45b5ac3 ;
+  prov:wasDerivedFrom src:span_raw%2Fsources%2Emd%23L62-L62_ce7b07efbd9e ;
+  prov:wasDerivedFrom src:span_raw%2FSTATUS%2Emd%23L22-L22_292919bc1690 ;
+  prov:wasDerivedFrom src:span_raw%2FSTATUS%2Emd%23L230-L230_ab87a914eac7 ;
+  prov:wasGeneratedBy deb:checkpoint-atomic-clean-guard ;
+  r:assertedTruth true .
+
+card:conclusion%2Fcheckpoint-atomic-clean-guard--refuted
+  a r:Claim ;
+  r:cardId "conclusion/checkpoint-atomic-clean-guard--refuted" ;
+  r:claimText "周期性检查点引擎可先存档再执行看门狗体检而不致脏状态持久化" ;
+  r:status "refuted" ;
+  r:epistemicZone "auxiliary" ;
+  r:scopeBoundary "具备周期性检查点与违例自动回滚机制的多夜模拟引擎（demos/overnight_town.py v2 相位回归实测）。" ;
+  r:falsifier "若在 --corrupt-frac 0.2066（污染相位 X≡5 mod 6）下保持先存档后检查，周期检查点仍绝不含污染状态且后续回滚恢复无需人工干预即可维持 GREEN，则本证伪失效。" ;
+  prov:wasDerivedFrom src:span_raw%2FSTATUS%2Emd%23L22-L22_292919bc1690 ;
+  prov:wasDerivedFrom src:span_raw%2FSTATUS%2Emd%23L230-L230_ab87a914eac7 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F03-stability%2Emd%23L33-L33_429923247f7c ;
+  prov:wasGeneratedBy deb:checkpoint-atomic-clean-guard--refuted ;
+  r:lineageParent card:conclusion%2Fcheckpoint-atomic-clean-guard ;
+  r:doNotAssert true .
+
+card:conclusion%2Fdeterministic-world-llm-patch
+  a r:Claim ;
+  r:cardId "conclusion/deterministic-world-llm-patch" ;
+  r:claimText "纯函数世界层配合白名单补丁校验与generation-number取消可阻断结构越界与过期写" ;
+  r:status "conditional" ;
+  r:epistemicZone "truth_core" ;
+  r:scopeBoundary "适用于世界节律由种子纯函数派生、LLM 仅经异步隔离调度（借用 AI Town generation-number 取消模式，而非其 < 几十 KB 状态的 Convex 引擎本体）与后置应用层白名单校验（含处理约束解码仍可能出现的 refusal/截断/enum 大小写漂移）提交补丁的模拟架构；仅防结构越界与过期异步竞态，不防语义级幻觉注入（须另配看门狗与内容闸门）。" ;
+  r:falsifier "在对照实验中启用纯函数底座、generation-number 取消与后置白名单校验后，若仅考察已通过 schema 的合法补丁仍频繁引发下游不变量破坏或语义幻觉级联，或窄枚举白名单导致社会涌现事件显著枯竭，则本架构组合需补充语义接地或放宽补丁通道。" ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F03-stability%2Emd%23L13-L15_94445e8d21c2 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F03-stability%2Emd%23L43-L45_b7a0fac69945 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F03-stability%2Emd%23L79-L79_5faf32e2dac9 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F01-landscape%2Emd%23L43-L43_f74b23c63e85 ;
+  prov:wasDerivedFrom src:span_raw%2Fsources%2Emd%23L16-L16_e3f7c5a59335 ;
+  prov:wasDerivedFrom src:span_raw%2Fsources%2Emd%23L58-L58_b164f54c3099 ;
+  prov:wasDerivedFrom src:span_raw%2Fsources%2Emd%23L64-L64_8f03f22a617b ;
+  prov:wasGeneratedBy deb:deterministic-world-llm-patch ;
+  r:assertedTruth true .
+
+card:conclusion%2Ffocal-tiering-cost-leverage
+  a r:Claim ;
+  r:cardId "conclusion/focal-tiering-cost-leverage" ;
+  r:claimText "按OASIS基线与Haiku5.5时价，0.1激活叠加理想化缓存与Batch估算8h模拟从$20.1降至$0.50" ;
+  r:status "conditional" ;
+  r:epistemicZone "truth_core" ;
+  r:scopeBoundary "仅限按 OASIS QWEN_TURBO 基线（3,356 in / 167.5 out per active step）与 Claude 2026-11-11 Haiku 5.5 价目在 1000 代理 × 48 步（=8 小时模拟时间，非 1 个 144 步模拟日，更非千人小镇默认时钟下 8 小时真实墙钟对应的 32 模拟天）下的公式估算；假定静态前缀占比 f=0.7、稳态 100% 缓存命中（忽略 Batch 推荐 1h TTL 的 2× 写入溢价与过期重写）且未按目标 Claude 新 tokenizer（较旧模型约 +30%）重计数。" ;
+  r:falsifier "若用目标 Haiku 5.5 model ID 执行 count_tokens 校准后的单步 token 基线、叠加真实 1h TTL 写入溢价与 Batch 实测 30%–98% best-effort 命中率，测得 1000 代理 × 48 步成本仍偏离 $0.50 估算达 2× 以上，则本理想化估算不再适用作预算锚点。" ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F04-roi%2Emd%23L18-L20_bf2feef65465 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F04-roi%2Emd%23L33-L37_d79fb74daf2f ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F04-roi%2Emd%23L97-L110_94f11b815fa8 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F04-roi%2Emd%23L137-L137_e7f7a5fb401a ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F07-integration%2Emd%23L111-L112_22a632070fe0 ;
+  prov:wasDerivedFrom src:span_raw%2Fsources%2Emd%23L25-L25_ca8aa954dff1 ;
+  prov:wasDerivedFrom src:span_raw%2Fsources%2Emd%23L33-L34_de26664aee28 ;
+  prov:wasGeneratedBy deb:focal-tiering-cost-leverage ;
+  r:assertedTruth true .
+
+card:conclusion%2Ffocal-tiering-cost-leverage--agnostic
+  a r:Claim ;
+  r:cardId "conclusion/focal-tiering-cost-leverage--agnostic" ;
+  r:claimText "真实Haiku5.5通宵Batch与缓存实跑的千人8h模拟成本可落于$0.50估算量级" ;
+  r:status "agnostic" ;
+  r:epistemicZone "auxiliary" ;
+  r:scopeBoundary "未经真实 API 调用验证的 1000 代理 × 48 步（8h 模拟时间）Haiku 5.5 Batch + 1h TTL 缓存生产预算假设。" ;
+  r:falsifier "若实跑总账单与 $0.50 相差 2× 以上（例如因低缓存命中率、1h TTL 重写溢价或 tokenizer 膨胀），则该量级假设被证伪。" ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F04-roi%2Emd%23L110-L110_97779837c3be ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F07-integration%2Emd%23L111-L112_22a632070fe0 ;
+  prov:wasDerivedFrom src:span_raw%2Fsources%2Emd%23L33-L34_de26664aee28 ;
+  prov:wasDerivedFrom src:span_raw%2FSTATUS%2Emd%23L13-L13_79eb05692a0d ;
+  prov:wasGeneratedBy deb:focal-tiering-cost-leverage--agnostic ;
+  r:lineageParent card:conclusion%2Ffocal-tiering-cost-leverage ;
+  r:doNotAssert true .
+
+card:conclusion%2Fmemory-ttl-pruning-bound
+  a r:Claim ;
+  r:cardId "conclusion/memory-ttl-pruning-bound" ;
+  r:claimText "固定配额+top-k下1000x30开ttl=7剪枝4548条使检查点降28.5%而成本近不变" ;
+  r:status "conditional" ;
+  r:epistemicZone "truth_core" ;
+  r:scopeBoundary "仅限 demos/overnight_town.py seed=20260818、1000 居民 × 30 夜、固定事件配额且已开启 top-k 检索限额（反思 top-3 / 对话 top-1）的 Mock 估算口径；检查点字节降幅 -28.5%（2.18 MB）引自二级汇总 04-roi.md#L129（非入库 ckpt 原件）；GA 等价的 ttl=30 在 30 夜内剪枝 0 条；且剪枝改变 world_hash（770fa4f6…→28f6e2c8…），千人降幅低于 200 人（-42%）。" ;
+  r:falsifier "若在相同 seed=20260818、固定配额与 top-k 限额下启用 --memory-ttl 7 未剪枝 4548 条、检查点体积未降至约 2.18 MB（降幅约 28.5%），或 llm_calls 偏离 3672 次、output tokens 出现变化，则本结论失效。" ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L25-L25_239b5d3f0164 ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L29-L29_179225283c8c ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L32-L43_4f0f6cdebeb6 ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L29-L29_179225283c8c ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L32-L43_6f745882634f ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F04-roi%2Emd%23L129-L131_3e9165b3d9e6 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F03-stability%2Emd%23L61-L63_61c803797dc4 ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L41-L43_d7dc342fcbe0 ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L41-L43_7000d7b7a62c ;
+  prov:wasGeneratedBy deb:memory-ttl-pruning-bound ;
+  r:assertedTruth true .
+
+card:conclusion%2Fmemory-ttl-pruning-bound--refuted
+  a r:Claim ;
+  r:cardId "conclusion/memory-ttl-pruning-bound--refuted" ;
+  r:claimText "开启ttl=7记忆剪枝跨人口规模必然单调降低LLM推理成本" ;
+  r:status "refuted" ;
+  r:epistemicZone "auxiliary" ;
+  r:scopeBoundary "固定事件配额、top-k 检索限额下 demos/overnight_town.py 的 30 夜 Mock 实测（对比 200 人与 1000 人跑）。" ;
+  r:falsifier "若跨 200 人与 1000 人乃至其他种子配置下，开启 --memory-ttl 7 相比无 TTL 对照在所有运行中均呈现单调且超过检索噪声的成本下降，则本证伪被推翻。" ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F04-roi%2Emd%23L131-L131_888525c8d319 ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L32-L41_59df66703a3a ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L32-L41_771669238fdc ;
+  prov:wasGeneratedBy deb:memory-ttl-pruning-bound--refuted ;
+  r:lineageParent card:conclusion%2Fmemory-ttl-pruning-bound ;
+  r:doNotAssert true .
+
+card:conclusion%2Fmock-substrate-vs-live-llm-guard
+  a r:Claim ;
+  r:cardId "conclusion/mock-substrate-vs-live-llm-guard" ;
+  r:claimText "禁止将零网络mock的$0.2050成本与约2秒耗时直接充当真实多LLM线上成本与延迟证明" ;
+  r:status "guard" ;
+  r:epistemicZone "truth_core" ;
+  r:scopeBoundary "适用于所有将 demos/overnight_town.py MockLLM 的成本、耗时与吞吐基准结果外推至真实云 API 或本地 Ollama 生产部署前的验证门禁；不限制 MockLLM 在网关状态机、预算截断、退避熔断与确定性检查点哈希不变量回归测试中的正当用途。" ;
+  r:falsifier "若未经 count_tokens 与真实 usage 对表校准的 Mock 成本（$0.2050）与耗时（~2 秒）在真实多 LLM 通宵线上运行中仍保持无显著系统偏差（成本与耗时均在同一量级），则此隔离门禁过宽。" ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F04-roi%2Emd%23L118-L127_49e62e6267d7 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F07-integration%2Emd%23L110-L113_f3b48976b9af ;
+  prov:wasDerivedFrom src:span_raw%2FSTATUS%2Emd%23L13-L13_79eb05692a0d ;
+  prov:wasGeneratedBy deb:mock-substrate-vs-live-llm-guard ;
+  r:assertedTruth true .
+
+card:conclusion%2Fsim-1000x30-inject-parity
+  a r:Claim ;
+  r:cardId "conclusion/sim-1000x30-inject-parity" ;
+  r:claimText "同失败配置1000x30全注入跑完4320步且world_hash与浸泡跑一致（崩溃在存档边界）" ;
+  r:status "conditional" ;
+  r:epistemicZone "truth_core" ;
+  r:scopeBoundary "仅限 demos/overnight_town.py v3.38+、seed=20260818、1000 居民 × 30 夜（4320 ticks）Mock 实测，且保留同一限流/坏 JSON 风暴窗口与基线 p_rate/p_bad/p_invalid 配置；该跑中 crash=1728 恰落 6-tick 存档边界（重放 0 tick），计费恒等由 tick 3024 回滚重放 1 tick 实证（多 tick 崩溃重放仅由单元测试相位回归覆盖）；final_hash 因 rollback 审计痕而不同，且不适用于与零失败 clean_* 对照。" ;
+  r:falsifier "若在 seed=20260818 与同一失败配置（风暴窗口与基线 p_* 均同）下重跑，inject_1000x30_report.json 的 ticks_completed < 4320、violations_unresolved 非空，或其 world_hash、cost_usd、llm_calls 与 growth_1000x30_report.json 不相等，则本结论被证伪。" ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L2-L10_76a2edecaff0 ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L29-L29_179225283c8c ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L41-L50_8b699efef2e6 ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L102-L104_ff0bd989b1ef ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L29-L29_179225283c8c ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L41-L41_40c236551895 ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L101-L103_25c333854c27 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F04-roi%2Emd%23L129-L129_85bb89e76414 ;
+  prov:wasDerivedFrom src:span_raw%2FSTATUS%2Emd%23L67-L67_b3a22431c43c ;
+  prov:wasDerivedFrom src:span_raw%2FSTATUS%2Emd%23L75-L75_26e633cb9577 ;
+  prov:wasDerivedFrom src:span_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L41-L48_3c8395e88139 ;
+  prov:wasGeneratedBy deb:sim-1000x30-inject-parity ;
+  r:assertedTruth true .
+
+card:conclusion%2Fsocial-emergence-fidelity-boundary
+  a r:Claim ;
+  r:cardId "conclusion/social-emergence-fidelity-boundary" ;
+  r:claimText "美样本GSS留出题访谈83%/问卷82%/合并86%；但实时LLM记忆流仍会遗忘或幻觉级联" ;
+  r:status "conditional" ;
+  r:epistemicZone "truth_core" ;
+  r:scopeBoundary "83%（仅访谈）/ 82%（仅问卷）/ 86%（合并）相对 74%（纯人口学）一致性，仅限 Park 等（2026-06 v3）1,052 名美国全国样本在非实时 GSS 留出题上的个体仿真结果；实时多代理沙盒中遗忘邀请、添油加醋、过度正式及幻觉级联属 LLM 记忆流采样错误（非确定性规则 bug）；且 Project Sid 1000+ 超出 Minecraft 服务器算力导致间歇无响应，其论文分析基于单次 500 代理运行（与分工/税法正面涌现并存）。" ;
+  r:falsifier "若纯人口学基线在同类 GSS 留出题即可追平访谈 83%/问卷 82%/合并 86% 一致性，或在具备真实多夜开放互动、受控算力与长程记忆检索的 LLM 代理基准中不再出现高于确定性基线的遗忘邀约、检索失真与幻觉级联，则本保真度边界失效。" ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F01-landscape%2Emd%23L52-L54_ebdf4cb2057d ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F01-landscape%2Emd%23L73-L75_3e3d028c1b0f ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F08-substrate%2Emd%23L18-L22_a6b03761152c ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F01-landscape%2Emd%23L27-L27_81227895d833 ;
+  prov:wasDerivedFrom src:span_raw%2Fsources%2Emd%23L17-L17_80815b79c237 ;
+  prov:wasGeneratedBy deb:social-emergence-fidelity-boundary ;
+  r:assertedTruth true .
+
+card:conclusion%2Fsocial-emergence-fidelity-boundary--refuted
+  a r:Claim ;
+  r:cardId "conclusion/social-emergence-fidelity-boundary--refuted" ;
+  r:claimText "遗忘邀请与添油加醋等失真属简化确定性社交规则的固有缺陷" ;
+  r:status "refuted" ;
+  r:epistemicZone "auxiliary" ;
+  r:scopeBoundary "Generative Agents 派对实验与路线 B 未激活统计代理机制对照（确定性规则代码 vs LLM 自然语言记忆流）。" ;
+  r:falsifier "若不含 LLM 记忆流与采样的纯确定性规则/统计代理在正确编码下仍自发产生自然语言添油加醋、检索遗忘邀请与过度正式语体失真，则本证伪被推翻。" ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F08-substrate%2Emd%23L18-L18_d6f83ed3d7a5 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F08-substrate%2Emd%23L22-L22_890bc93c4cf9 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F01-landscape%2Emd%23L27-L27_81227895d833 ;
+  prov:wasGeneratedBy deb:social-emergence-fidelity-boundary--refuted ;
+  r:lineageParent card:conclusion%2Fsocial-emergence-fidelity-boundary ;
+  r:doNotAssert true .
+
+card:conclusion%2Funverified-10k-multi-month-scale
+  a r:Claim ;
+  r:cardId "conclusion/unverified-10k-multi-month-scale" ;
+  r:claimText "将千人固定配额mock的$2.90外推至万人多月开放社交仍维持约$3月开销" ;
+  r:status "refuted" ;
+  r:epistemicZone "auxiliary" ;
+  r:scopeBoundary "针对将 demos/overnight_town.py（200 人/1000 人 × 30 夜固定全局事件配额 MockLLM 跑）直接外推至 10,000+ 代理、多月、按人口成比例激活的开放式真实 LLM 社交模拟成本推论；且需同时声明 $2.8983 本身受三重乐观偏差制约，并非千人真实 LLM 月级锚点（即便人为死锁 124 事件/夜上限，1 万人基础检查点仍线性扩至 ~11.9 MB 且 10k 羊群动力学已改变）。" ;
+  r:falsifier "若真实 LLM 驱动、10,000+ 代理、按固定激活比例而非全局硬上限运行多月的开放社交模拟，实测月度 LLM 成本仍稳定在约 $3 量级，则本反驳结论被推翻。" ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F04-roi%2Emd%23L20-L20_9792b4a19da3 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F04-roi%2Emd%23L26-L27_c264088b837d ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F04-roi%2Emd%23L125-L127_cf426ae91928 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F04-roi%2Emd%23L129-L129_85bb89e76414 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F01-landscape%2Emd%23L62-L62_9b8751b29803 ;
+  prov:wasDerivedFrom src:span_raw%2Fchapters%2F03-stability%2Emd%23L61-L62_b4e2f2623460 ;
+  prov:wasGeneratedBy deb:unverified-10k-multi-month-scale ;
+  r:doNotAssert true .
+
+card:entity%2Fcheckpoint-deterministic-replay
+  a skos:Concept ;
+  r:cardId "entity/checkpoint-deterministic-replay" ;
+  skos:prefLabel "checkpoint-deterministic-replay" ;
+  r:status "solid" ;
+  r:category "pattern" ;
+  r:requires card:entity%2Fdeterministic-world-substrate .
+
+card:entity%2Fdeterministic-world-substrate
+  a skos:Concept ;
+  r:cardId "entity/deterministic-world-substrate" ;
+  skos:prefLabel "deterministic-world-substrate" ;
+  r:status "solid" ;
+  r:category "architecture" .
+
+card:entity%2Ffocal-activation
+  a skos:Concept ;
+  r:cardId "entity/focal-activation" ;
+  skos:prefLabel "focal-activation" ;
+  r:status "solid" ;
+  r:category "pattern" ;
+  r:requires card:entity%2Fdeterministic-world-substrate .
+
+card:entity%2Ffull-llm-cognition
+  a skos:Concept ;
+  r:cardId "entity/full-llm-cognition" ;
+  skos:prefLabel "full-llm-cognition" ;
+  r:status "solid" ;
+  r:category "architecture" .
+
+card:entity%2Fhallucination-cascade
+  a skos:Concept ;
+  r:cardId "entity/hallucination-cascade" ;
+  skos:prefLabel "hallucination-cascade" ;
+  r:status "solid" ;
+  r:category "problem" .
+
+card:entity%2Fidle-pause-trap
+  a skos:Concept ;
+  r:cardId "entity/idle-pause-trap" ;
+  skos:prefLabel "idle-pause-trap" ;
+  r:status "solid" ;
+  r:category "problem" .
+
+card:entity%2Finvariant-watchdog-rollback
+  a skos:Concept ;
+  r:cardId "entity/invariant-watchdog-rollback" ;
+  skos:prefLabel "invariant-watchdog-rollback" ;
+  r:status "solid" ;
+  r:category "pattern" ;
+  r:requires card:entity%2Fcheckpoint-deterministic-replay .
+
+card:entity%2Fmemory-ttl-pruning
+  a skos:Concept ;
+  r:cardId "entity/memory-ttl-pruning" ;
+  skos:prefLabel "memory-ttl-pruning" ;
+  r:status "solid" ;
+  r:category "pattern" .
+
+card:entity%2Fmock-optimism-bias
+  a skos:Concept ;
+  r:cardId "entity/mock-optimism-bias" ;
+  skos:prefLabel "mock-optimism-bias" ;
+  r:status "solid" ;
+  r:category "problem" .
+
+card:entity%2Fnamespace-stable-id
+  a skos:Concept ;
+  r:cardId "entity/namespace-stable-id" ;
+  skos:prefLabel "namespace-stable-id" ;
+  r:status "solid" ;
+  r:category "concept" ;
+  r:requires card:entity%2Fdeterministic-world-substrate .
+
+card:entity%2Fpatch-validation-gateway
+  a skos:Concept ;
+  r:cardId "entity/patch-validation-gateway" ;
+  skos:prefLabel "patch-validation-gateway" ;
+  r:status "solid" ;
+  r:category "pattern" ;
+  r:requires card:entity%2Fdeterministic-world-substrate .
+
+card:entity%2Frate-limit-circuit-breaker
+  a skos:Concept ;
+  r:cardId "entity/rate-limit-circuit-breaker" ;
+  skos:prefLabel "rate-limit-circuit-breaker" ;
+  r:status "solid" ;
+  r:category "pattern" ;
+  r:requires card:entity%2Fpatch-validation-gateway .
+
+card:synthesis%2Fcognitive-tiering-and-cost-control
+  a r:Synthesis ;
+  r:cardId "synthesis/cognitive-tiering-and-cost-control" ;
+  rdfs:label "认知分层、记忆剪枝与成本治理边界" ;
+  r:status "solid" ;
+  r:includesEntity card:entity%2Ffocal-activation ;
+  r:includesEntity card:entity%2Ffull-llm-cognition ;
+  r:includesEntity card:entity%2Fmemory-ttl-pruning ;
+  r:includesEntity card:entity%2Fmock-optimism-bias ;
+  r:includesEntity card:entity%2Fpatch-validation-gateway .
+
+card:synthesis%2Fepistemic-and-simulation-integrity
+  a r:Synthesis ;
+  r:cardId "synthesis/epistemic-and-simulation-integrity" ;
+  rdfs:label "模拟实体隔离、幻觉防御与实证边界" ;
+  r:status "solid" ;
+  r:includesEntity card:entity%2Fhallucination-cascade ;
+  r:includesEntity card:entity%2Finvariant-watchdog-rollback ;
+  r:includesEntity card:entity%2Fmock-optimism-bias ;
+  r:includesEntity card:entity%2Fnamespace-stable-id ;
+  r:includesEntity card:entity%2Fpatch-validation-gateway .
+
+card:synthesis%2Fovernight-resilience-architecture
+  a r:Synthesis ;
+  r:cardId "synthesis/overnight-resilience-architecture" ;
+  rdfs:label "千人级 AI 模拟通宵无人值守韧性架构" ;
+  r:status "solid" ;
+  r:includesEntity card:entity%2Fcheckpoint-deterministic-replay ;
+  r:includesEntity card:entity%2Fdeterministic-world-substrate ;
+  r:includesEntity card:entity%2Fidle-pause-trap ;
+  r:includesEntity card:entity%2Finvariant-watchdog-rollback ;
+  r:includesEntity card:entity%2Fpatch-validation-gateway ;
+  r:includesEntity card:entity%2Frate-limit-circuit-breaker .
+
+deb:checkpoint-atomic-clean-guard a prov:Activity ;
+  r:receiptPath "debates/checkpoint-atomic-clean-guard.md" .
+
+deb:checkpoint-atomic-clean-guard--refuted a prov:Activity ;
+  r:receiptPath "debates/checkpoint-atomic-clean-guard--refuted.md" .
+
+deb:deterministic-world-llm-patch a prov:Activity ;
+  r:receiptPath "debates/deterministic-world-llm-patch.md" .
+
+deb:focal-tiering-cost-leverage a prov:Activity ;
+  r:receiptPath "debates/focal-tiering-cost-leverage.md" .
+
+deb:focal-tiering-cost-leverage--agnostic a prov:Activity ;
+  r:receiptPath "debates/focal-tiering-cost-leverage--agnostic.md" .
+
+deb:memory-ttl-pruning-bound a prov:Activity ;
+  r:receiptPath "debates/memory-ttl-pruning-bound.md" .
+
+deb:memory-ttl-pruning-bound--refuted a prov:Activity ;
+  r:receiptPath "debates/memory-ttl-pruning-bound--refuted.md" .
+
+deb:mock-substrate-vs-live-llm-guard a prov:Activity ;
+  r:receiptPath "debates/mock-substrate-vs-live-llm-guard.md" .
+
+deb:sim-1000x30-inject-parity a prov:Activity ;
+  r:receiptPath "debates/sim-1000x30-inject-parity.md" .
+
+deb:social-emergence-fidelity-boundary a prov:Activity ;
+  r:receiptPath "debates/social-emergence-fidelity-boundary.md" .
+
+deb:social-emergence-fidelity-boundary--refuted a prov:Activity ;
+  r:receiptPath "debates/social-emergence-fidelity-boundary--refuted.md" .
+
+deb:unverified-10k-multi-month-scale a prov:Activity ;
+  r:receiptPath "debates/unverified-10k-multi-month-scale.md" .
+
+src:raw_raw%2Fbenchmarks%2Fclean_1000x30_s20260818_report%2Ejson a r:Source ;
+  r:rawPath "raw/benchmarks/clean_1000x30_s20260818_report.json" .
+
+src:raw_raw%2Fbenchmarks%2Fclean_1000x30_s42_report%2Ejson a r:Source ;
+  r:rawPath "raw/benchmarks/clean_1000x30_s42_report.json" .
+
+src:raw_raw%2Fbenchmarks%2Fcontrol_report%2Ejson a r:Source ;
+  r:rawPath "raw/benchmarks/control_report.json" .
+
+src:raw_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson a r:Source ;
+  r:rawPath "raw/benchmarks/growth_1000x30_report.json" .
+
+src:raw_raw%2Fbenchmarks%2Fgrowth_report%2Ejson a r:Source ;
+  r:rawPath "raw/benchmarks/growth_report.json" .
+
+src:raw_raw%2Fbenchmarks%2Fgrowth_ttl_report%2Ejson a r:Source ;
+  r:rawPath "raw/benchmarks/growth_ttl_report.json" .
+
+src:raw_raw%2Fbenchmarks%2Fgrowth_ttl7_report%2Ejson a r:Source ;
+  r:rawPath "raw/benchmarks/growth_ttl7_report.json" .
+
+src:raw_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson a r:Source ;
+  r:rawPath "raw/benchmarks/inject_1000x30_report.json" .
+
+src:raw_raw%2Fbenchmarks%2Finject_1000x30_s20261111_report%2Ejson a r:Source ;
+  r:rawPath "raw/benchmarks/inject_1000x30_s20261111_report.json" .
+
+src:raw_raw%2Fbenchmarks%2Finject_1000x30_s42_report%2Ejson a r:Source ;
+  r:rawPath "raw/benchmarks/inject_1000x30_s42_report.json" .
+
+src:raw_raw%2Fbenchmarks%2Fmorning_report%2Ejson a r:Source ;
+  r:rawPath "raw/benchmarks/morning_report.json" .
+
+src:raw_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson a r:Source ;
+  r:rawPath "raw/benchmarks/ttl_1000x30_report.json" .
+
+src:raw_raw%2Fchapters%2F01-landscape%2Emd a r:Source ;
+  r:rawPath "raw/chapters/01-landscape.md" .
+
+src:raw_raw%2Fchapters%2F02-architecture%2Emd a r:Source ;
+  r:rawPath "raw/chapters/02-architecture.md" .
+
+src:raw_raw%2Fchapters%2F03-stability%2Emd a r:Source ;
+  r:rawPath "raw/chapters/03-stability.md" .
+
+src:raw_raw%2Fchapters%2F04-roi%2Emd a r:Source ;
+  r:rawPath "raw/chapters/04-roi.md" .
+
+src:raw_raw%2Fchapters%2F05-overnight-runbook%2Emd a r:Source ;
+  r:rawPath "raw/chapters/05-overnight-runbook.md" .
+
+src:raw_raw%2Fchapters%2F06-mapping-to-bw-town%2Emd a r:Source ;
+  r:rawPath "raw/chapters/06-mapping-to-bw-town.md" .
+
+src:raw_raw%2Fchapters%2F07-integration%2Emd a r:Source ;
+  r:rawPath "raw/chapters/07-integration.md" .
+
+src:raw_raw%2Fchapters%2F08-substrate%2Emd a r:Source ;
+  r:rawPath "raw/chapters/08-substrate.md" .
+
+src:raw_raw%2Fsources%2Emd a r:Source ;
+  r:rawPath "raw/sources.md" .
+
+src:raw_raw%2FSTATUS%2Emd a r:Source ;
+  r:rawPath "raw/STATUS.md" .
+
+src:span_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L101-L103_25c333854c27 a r:Source ;
+  r:rawPath "raw/benchmarks/growth_1000x30_report.json" ;
+  r:fragment src:frag_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L101-L103_25c333854c27 .
+
+src:span_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L29-L29_179225283c8c a r:Source ;
+  r:rawPath "raw/benchmarks/growth_1000x30_report.json" ;
+  r:fragment src:frag_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L29-L29_179225283c8c .
+
+src:span_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L32-L41_771669238fdc a r:Source ;
+  r:rawPath "raw/benchmarks/growth_1000x30_report.json" ;
+  r:fragment src:frag_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L32-L41_771669238fdc .
+
+src:span_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L32-L43_6f745882634f a r:Source ;
+  r:rawPath "raw/benchmarks/growth_1000x30_report.json" ;
+  r:fragment src:frag_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L32-L43_6f745882634f .
+
+src:span_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L41-L41_40c236551895 a r:Source ;
+  r:rawPath "raw/benchmarks/growth_1000x30_report.json" ;
+  r:fragment src:frag_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L41-L41_40c236551895 .
+
+src:span_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L41-L43_7000d7b7a62c a r:Source ;
+  r:rawPath "raw/benchmarks/growth_1000x30_report.json" ;
+  r:fragment src:frag_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L41-L43_7000d7b7a62c .
+
+src:span_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L102-L104_ff0bd989b1ef a r:Source ;
+  r:rawPath "raw/benchmarks/inject_1000x30_report.json" ;
+  r:fragment src:frag_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L102-L104_ff0bd989b1ef .
+
+src:span_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L2-L10_76a2edecaff0 a r:Source ;
+  r:rawPath "raw/benchmarks/inject_1000x30_report.json" ;
+  r:fragment src:frag_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L2-L10_76a2edecaff0 .
+
+src:span_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L29-L29_179225283c8c a r:Source ;
+  r:rawPath "raw/benchmarks/inject_1000x30_report.json" ;
+  r:fragment src:frag_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L29-L29_179225283c8c .
+
+src:span_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L41-L48_3c8395e88139 a r:Source ;
+  r:rawPath "raw/benchmarks/inject_1000x30_report.json" ;
+  r:fragment src:frag_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L41-L48_3c8395e88139 .
+
+src:span_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L41-L50_8b699efef2e6 a r:Source ;
+  r:rawPath "raw/benchmarks/inject_1000x30_report.json" ;
+  r:fragment src:frag_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L41-L50_8b699efef2e6 .
+
+src:span_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L25-L25_239b5d3f0164 a r:Source ;
+  r:rawPath "raw/benchmarks/ttl_1000x30_report.json" ;
+  r:fragment src:frag_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L25-L25_239b5d3f0164 .
+
+src:span_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L29-L29_179225283c8c a r:Source ;
+  r:rawPath "raw/benchmarks/ttl_1000x30_report.json" ;
+  r:fragment src:frag_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L29-L29_179225283c8c .
+
+src:span_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L32-L41_59df66703a3a a r:Source ;
+  r:rawPath "raw/benchmarks/ttl_1000x30_report.json" ;
+  r:fragment src:frag_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L32-L41_59df66703a3a .
+
+src:span_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L32-L43_4f0f6cdebeb6 a r:Source ;
+  r:rawPath "raw/benchmarks/ttl_1000x30_report.json" ;
+  r:fragment src:frag_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L32-L43_4f0f6cdebeb6 .
+
+src:span_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L41-L43_d7dc342fcbe0 a r:Source ;
+  r:rawPath "raw/benchmarks/ttl_1000x30_report.json" ;
+  r:fragment src:frag_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L41-L43_d7dc342fcbe0 .
+
+src:span_raw%2Fchapters%2F01-landscape%2Emd%23L27-L27_81227895d833 a r:Source ;
+  r:rawPath "raw/chapters/01-landscape.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F01-landscape%2Emd%23L27-L27_81227895d833 .
+
+src:span_raw%2Fchapters%2F01-landscape%2Emd%23L43-L43_f74b23c63e85 a r:Source ;
+  r:rawPath "raw/chapters/01-landscape.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F01-landscape%2Emd%23L43-L43_f74b23c63e85 .
+
+src:span_raw%2Fchapters%2F01-landscape%2Emd%23L52-L54_ebdf4cb2057d a r:Source ;
+  r:rawPath "raw/chapters/01-landscape.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F01-landscape%2Emd%23L52-L54_ebdf4cb2057d .
+
+src:span_raw%2Fchapters%2F01-landscape%2Emd%23L62-L62_9b8751b29803 a r:Source ;
+  r:rawPath "raw/chapters/01-landscape.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F01-landscape%2Emd%23L62-L62_9b8751b29803 .
+
+src:span_raw%2Fchapters%2F01-landscape%2Emd%23L73-L75_3e3d028c1b0f a r:Source ;
+  r:rawPath "raw/chapters/01-landscape.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F01-landscape%2Emd%23L73-L75_3e3d028c1b0f .
+
+src:span_raw%2Fchapters%2F02-architecture%2Emd%23L100-L115_87feca112039 a r:Source ;
+  r:rawPath "raw/chapters/02-architecture.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F02-architecture%2Emd%23L100-L115_87feca112039 .
+
+src:span_raw%2Fchapters%2F02-architecture%2Emd%23L144-L144_f68be45b5ac3 a r:Source ;
+  r:rawPath "raw/chapters/02-architecture.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F02-architecture%2Emd%23L144-L144_f68be45b5ac3 .
+
+src:span_raw%2Fchapters%2F03-stability%2Emd%23L13-L15_94445e8d21c2 a r:Source ;
+  r:rawPath "raw/chapters/03-stability.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F03-stability%2Emd%23L13-L15_94445e8d21c2 .
+
+src:span_raw%2Fchapters%2F03-stability%2Emd%23L29-L33_3103e8d51566 a r:Source ;
+  r:rawPath "raw/chapters/03-stability.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F03-stability%2Emd%23L29-L33_3103e8d51566 .
+
+src:span_raw%2Fchapters%2F03-stability%2Emd%23L33-L33_429923247f7c a r:Source ;
+  r:rawPath "raw/chapters/03-stability.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F03-stability%2Emd%23L33-L33_429923247f7c .
+
+src:span_raw%2Fchapters%2F03-stability%2Emd%23L43-L45_b7a0fac69945 a r:Source ;
+  r:rawPath "raw/chapters/03-stability.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F03-stability%2Emd%23L43-L45_b7a0fac69945 .
+
+src:span_raw%2Fchapters%2F03-stability%2Emd%23L51-L51_c27d20590ec3 a r:Source ;
+  r:rawPath "raw/chapters/03-stability.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F03-stability%2Emd%23L51-L51_c27d20590ec3 .
+
+src:span_raw%2Fchapters%2F03-stability%2Emd%23L61-L62_b4e2f2623460 a r:Source ;
+  r:rawPath "raw/chapters/03-stability.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F03-stability%2Emd%23L61-L62_b4e2f2623460 .
+
+src:span_raw%2Fchapters%2F03-stability%2Emd%23L61-L63_61c803797dc4 a r:Source ;
+  r:rawPath "raw/chapters/03-stability.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F03-stability%2Emd%23L61-L63_61c803797dc4 .
+
+src:span_raw%2Fchapters%2F03-stability%2Emd%23L79-L79_5faf32e2dac9 a r:Source ;
+  r:rawPath "raw/chapters/03-stability.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F03-stability%2Emd%23L79-L79_5faf32e2dac9 .
+
+src:span_raw%2Fchapters%2F04-roi%2Emd%23L110-L110_97779837c3be a r:Source ;
+  r:rawPath "raw/chapters/04-roi.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F04-roi%2Emd%23L110-L110_97779837c3be .
+
+src:span_raw%2Fchapters%2F04-roi%2Emd%23L118-L127_49e62e6267d7 a r:Source ;
+  r:rawPath "raw/chapters/04-roi.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F04-roi%2Emd%23L118-L127_49e62e6267d7 .
+
+src:span_raw%2Fchapters%2F04-roi%2Emd%23L125-L127_cf426ae91928 a r:Source ;
+  r:rawPath "raw/chapters/04-roi.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F04-roi%2Emd%23L125-L127_cf426ae91928 .
+
+src:span_raw%2Fchapters%2F04-roi%2Emd%23L129-L129_85bb89e76414 a r:Source ;
+  r:rawPath "raw/chapters/04-roi.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F04-roi%2Emd%23L129-L129_85bb89e76414 .
+
+src:span_raw%2Fchapters%2F04-roi%2Emd%23L129-L131_3e9165b3d9e6 a r:Source ;
+  r:rawPath "raw/chapters/04-roi.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F04-roi%2Emd%23L129-L131_3e9165b3d9e6 .
+
+src:span_raw%2Fchapters%2F04-roi%2Emd%23L131-L131_888525c8d319 a r:Source ;
+  r:rawPath "raw/chapters/04-roi.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F04-roi%2Emd%23L131-L131_888525c8d319 .
+
+src:span_raw%2Fchapters%2F04-roi%2Emd%23L137-L137_e7f7a5fb401a a r:Source ;
+  r:rawPath "raw/chapters/04-roi.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F04-roi%2Emd%23L137-L137_e7f7a5fb401a .
+
+src:span_raw%2Fchapters%2F04-roi%2Emd%23L18-L20_bf2feef65465 a r:Source ;
+  r:rawPath "raw/chapters/04-roi.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F04-roi%2Emd%23L18-L20_bf2feef65465 .
+
+src:span_raw%2Fchapters%2F04-roi%2Emd%23L20-L20_9792b4a19da3 a r:Source ;
+  r:rawPath "raw/chapters/04-roi.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F04-roi%2Emd%23L20-L20_9792b4a19da3 .
+
+src:span_raw%2Fchapters%2F04-roi%2Emd%23L26-L27_c264088b837d a r:Source ;
+  r:rawPath "raw/chapters/04-roi.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F04-roi%2Emd%23L26-L27_c264088b837d .
+
+src:span_raw%2Fchapters%2F04-roi%2Emd%23L33-L37_d79fb74daf2f a r:Source ;
+  r:rawPath "raw/chapters/04-roi.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F04-roi%2Emd%23L33-L37_d79fb74daf2f .
+
+src:span_raw%2Fchapters%2F04-roi%2Emd%23L97-L110_94f11b815fa8 a r:Source ;
+  r:rawPath "raw/chapters/04-roi.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F04-roi%2Emd%23L97-L110_94f11b815fa8 .
+
+src:span_raw%2Fchapters%2F07-integration%2Emd%23L110-L113_f3b48976b9af a r:Source ;
+  r:rawPath "raw/chapters/07-integration.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F07-integration%2Emd%23L110-L113_f3b48976b9af .
+
+src:span_raw%2Fchapters%2F07-integration%2Emd%23L111-L112_22a632070fe0 a r:Source ;
+  r:rawPath "raw/chapters/07-integration.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F07-integration%2Emd%23L111-L112_22a632070fe0 .
+
+src:span_raw%2Fchapters%2F08-substrate%2Emd%23L18-L18_d6f83ed3d7a5 a r:Source ;
+  r:rawPath "raw/chapters/08-substrate.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F08-substrate%2Emd%23L18-L18_d6f83ed3d7a5 .
+
+src:span_raw%2Fchapters%2F08-substrate%2Emd%23L18-L22_a6b03761152c a r:Source ;
+  r:rawPath "raw/chapters/08-substrate.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F08-substrate%2Emd%23L18-L22_a6b03761152c .
+
+src:span_raw%2Fchapters%2F08-substrate%2Emd%23L22-L22_890bc93c4cf9 a r:Source ;
+  r:rawPath "raw/chapters/08-substrate.md" ;
+  r:fragment src:frag_raw%2Fchapters%2F08-substrate%2Emd%23L22-L22_890bc93c4cf9 .
+
+src:span_raw%2Fsources%2Emd%23L16-L16_e3f7c5a59335 a r:Source ;
+  r:rawPath "raw/sources.md" ;
+  r:fragment src:frag_raw%2Fsources%2Emd%23L16-L16_e3f7c5a59335 .
+
+src:span_raw%2Fsources%2Emd%23L17-L17_80815b79c237 a r:Source ;
+  r:rawPath "raw/sources.md" ;
+  r:fragment src:frag_raw%2Fsources%2Emd%23L17-L17_80815b79c237 .
+
+src:span_raw%2Fsources%2Emd%23L25-L25_ca8aa954dff1 a r:Source ;
+  r:rawPath "raw/sources.md" ;
+  r:fragment src:frag_raw%2Fsources%2Emd%23L25-L25_ca8aa954dff1 .
+
+src:span_raw%2Fsources%2Emd%23L33-L34_de26664aee28 a r:Source ;
+  r:rawPath "raw/sources.md" ;
+  r:fragment src:frag_raw%2Fsources%2Emd%23L33-L34_de26664aee28 .
+
+src:span_raw%2Fsources%2Emd%23L58-L58_b164f54c3099 a r:Source ;
+  r:rawPath "raw/sources.md" ;
+  r:fragment src:frag_raw%2Fsources%2Emd%23L58-L58_b164f54c3099 .
+
+src:span_raw%2Fsources%2Emd%23L62-L62_ce7b07efbd9e a r:Source ;
+  r:rawPath "raw/sources.md" ;
+  r:fragment src:frag_raw%2Fsources%2Emd%23L62-L62_ce7b07efbd9e .
+
+src:span_raw%2Fsources%2Emd%23L64-L64_8f03f22a617b a r:Source ;
+  r:rawPath "raw/sources.md" ;
+  r:fragment src:frag_raw%2Fsources%2Emd%23L64-L64_8f03f22a617b .
+
+src:span_raw%2FSTATUS%2Emd%23L13-L13_79eb05692a0d a r:Source ;
+  r:rawPath "raw/STATUS.md" ;
+  r:fragment src:frag_raw%2FSTATUS%2Emd%23L13-L13_79eb05692a0d .
+
+src:span_raw%2FSTATUS%2Emd%23L22-L22_292919bc1690 a r:Source ;
+  r:rawPath "raw/STATUS.md" ;
+  r:fragment src:frag_raw%2FSTATUS%2Emd%23L22-L22_292919bc1690 .
+
+src:span_raw%2FSTATUS%2Emd%23L230-L230_ab87a914eac7 a r:Source ;
+  r:rawPath "raw/STATUS.md" ;
+  r:fragment src:frag_raw%2FSTATUS%2Emd%23L230-L230_ab87a914eac7 .
+
+src:span_raw%2FSTATUS%2Emd%23L67-L67_b3a22431c43c a r:Source ;
+  r:rawPath "raw/STATUS.md" ;
+  r:fragment src:frag_raw%2FSTATUS%2Emd%23L67-L67_b3a22431c43c .
+
+src:span_raw%2FSTATUS%2Emd%23L75-L75_26e633cb9577 a r:Source ;
+  r:rawPath "raw/STATUS.md" ;
+  r:fragment src:frag_raw%2FSTATUS%2Emd%23L75-L75_26e633cb9577 .
+
+src:frag_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L101-L103_25c333854c27 a r:Fragment ;
+  r:start 101 ;
+  r:end 103 ;
+  r:sha256 "25c333854c273748442279d08403c5cb284715310c92b6709df177991c5ba981" .
+
+src:frag_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L29-L29_179225283c8c a r:Fragment ;
+  r:start 29 ;
+  r:end 29 ;
+  r:sha256 "179225283c8cc2bb9f6ae26666cc33b4b3786127aaa5b9cfcf4fddc5841f0761" .
+
+src:frag_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L32-L41_771669238fdc a r:Fragment ;
+  r:start 32 ;
+  r:end 41 ;
+  r:sha256 "771669238fdc0ffb9d9ef07a3ed59bd2be14dfd230b6fc910a12cbd5c113f7bb" .
+
+src:frag_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L32-L43_6f745882634f a r:Fragment ;
+  r:start 32 ;
+  r:end 43 ;
+  r:sha256 "6f745882634fb5741e35960ab5dce954366776ab966e9dde433f24e9f14ff29a" .
+
+src:frag_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L41-L41_40c236551895 a r:Fragment ;
+  r:start 41 ;
+  r:end 41 ;
+  r:sha256 "40c236551895e7f83d3d3b42693bbd934076f6df4b84e785373255b15454d722" .
+
+src:frag_raw%2Fbenchmarks%2Fgrowth_1000x30_report%2Ejson%23L41-L43_7000d7b7a62c a r:Fragment ;
+  r:start 41 ;
+  r:end 43 ;
+  r:sha256 "7000d7b7a62c32fea81e0029d68a1878b2328a57afc44bf266bdb0eadbb8c735" .
+
+src:frag_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L102-L104_ff0bd989b1ef a r:Fragment ;
+  r:start 102 ;
+  r:end 104 ;
+  r:sha256 "ff0bd989b1ef8232d03e2bd971398b797313ef1a460058ce49d077f4669be98e" .
+
+src:frag_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L2-L10_76a2edecaff0 a r:Fragment ;
+  r:start 2 ;
+  r:end 10 ;
+  r:sha256 "76a2edecaff08cee8d170d83e257dcbbf5d112667a0b160145ce9f39d2ea5f5e" .
+
+src:frag_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L29-L29_179225283c8c a r:Fragment ;
+  r:start 29 ;
+  r:end 29 ;
+  r:sha256 "179225283c8cc2bb9f6ae26666cc33b4b3786127aaa5b9cfcf4fddc5841f0761" .
+
+src:frag_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L41-L48_3c8395e88139 a r:Fragment ;
+  r:start 41 ;
+  r:end 48 ;
+  r:sha256 "3c8395e881398d94b2a1048bdf5fbb79aa6b721c080178fba9fc80126855c4be" .
+
+src:frag_raw%2Fbenchmarks%2Finject_1000x30_report%2Ejson%23L41-L50_8b699efef2e6 a r:Fragment ;
+  r:start 41 ;
+  r:end 50 ;
+  r:sha256 "8b699efef2e6328e45493396441532adb80e4b5e441bf5cd35c21a121591b94e" .
+
+src:frag_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L25-L25_239b5d3f0164 a r:Fragment ;
+  r:start 25 ;
+  r:end 25 ;
+  r:sha256 "239b5d3f0164bc2b018cf83dc79a01af7ea6502f48bcd2b5e42d26e7f7d02f0d" .
+
+src:frag_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L29-L29_179225283c8c a r:Fragment ;
+  r:start 29 ;
+  r:end 29 ;
+  r:sha256 "179225283c8cc2bb9f6ae26666cc33b4b3786127aaa5b9cfcf4fddc5841f0761" .
+
+src:frag_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L32-L41_59df66703a3a a r:Fragment ;
+  r:start 32 ;
+  r:end 41 ;
+  r:sha256 "59df66703a3a70fc01c9438727fd2a88809fa14081bd4a782f15c25fb7384337" .
+
+src:frag_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L32-L43_4f0f6cdebeb6 a r:Fragment ;
+  r:start 32 ;
+  r:end 43 ;
+  r:sha256 "4f0f6cdebeb64f61deaa52478775bf2d272af87c3b30f7ad09656d756cea8163" .
+
+src:frag_raw%2Fbenchmarks%2Fttl_1000x30_report%2Ejson%23L41-L43_d7dc342fcbe0 a r:Fragment ;
+  r:start 41 ;
+  r:end 43 ;
+  r:sha256 "d7dc342fcbe0eaa2af52906ee10969adf42e21bed3dd8ba1b63ee73593bacf57" .
+
+src:frag_raw%2Fchapters%2F01-landscape%2Emd%23L27-L27_81227895d833 a r:Fragment ;
+  r:start 27 ;
+  r:end 27 ;
+  r:sha256 "81227895d83389c011a9703d22a7897a45fb3aaea2546fb3c21f47d58b556cf0" .
+
+src:frag_raw%2Fchapters%2F01-landscape%2Emd%23L43-L43_f74b23c63e85 a r:Fragment ;
+  r:start 43 ;
+  r:end 43 ;
+  r:sha256 "f74b23c63e85d8368bf7539b9f738e23b7ca72fdfa901332861a71548471bcd0" .
+
+src:frag_raw%2Fchapters%2F01-landscape%2Emd%23L52-L54_ebdf4cb2057d a r:Fragment ;
+  r:start 52 ;
+  r:end 54 ;
+  r:sha256 "ebdf4cb2057d5a352f0a9d84ddb1a504aa9bd2145991dd2ffef53a4fa81ad142" .
+
+src:frag_raw%2Fchapters%2F01-landscape%2Emd%23L62-L62_9b8751b29803 a r:Fragment ;
+  r:start 62 ;
+  r:end 62 ;
+  r:sha256 "9b8751b29803a45dfd7f326e9d81fb654896dd1227dbb2c009bb23376e9d8e55" .
+
+src:frag_raw%2Fchapters%2F01-landscape%2Emd%23L73-L75_3e3d028c1b0f a r:Fragment ;
+  r:start 73 ;
+  r:end 75 ;
+  r:sha256 "3e3d028c1b0ff8274182037db629b0a8cb06edc749ffa63b6439d876f8909704" .
+
+src:frag_raw%2Fchapters%2F02-architecture%2Emd%23L100-L115_87feca112039 a r:Fragment ;
+  r:start 100 ;
+  r:end 115 ;
+  r:sha256 "87feca11203962dfbf4b81834fc7e3017abe4cfbb3615cef595d2ce828760c91" .
+
+src:frag_raw%2Fchapters%2F02-architecture%2Emd%23L144-L144_f68be45b5ac3 a r:Fragment ;
+  r:start 144 ;
+  r:end 144 ;
+  r:sha256 "f68be45b5ac38c697ab753fe1fbafd78bd7a2049b926697df3ef2f7287e01c24" .
+
+src:frag_raw%2Fchapters%2F03-stability%2Emd%23L13-L15_94445e8d21c2 a r:Fragment ;
+  r:start 13 ;
+  r:end 15 ;
+  r:sha256 "94445e8d21c26bb58bf2afd4ecd4cc5de52927b9dc9f5817d008c5bb1fda1d2d" .
+
+src:frag_raw%2Fchapters%2F03-stability%2Emd%23L29-L33_3103e8d51566 a r:Fragment ;
+  r:start 29 ;
+  r:end 33 ;
+  r:sha256 "3103e8d515668a97c1b1e5565746bde1ad34a211d686f359e94596ec846364f9" .
+
+src:frag_raw%2Fchapters%2F03-stability%2Emd%23L33-L33_429923247f7c a r:Fragment ;
+  r:start 33 ;
+  r:end 33 ;
+  r:sha256 "429923247f7cb58c59204c208aa3baed7f034ac166b7493999e712411fa68cb4" .
+
+src:frag_raw%2Fchapters%2F03-stability%2Emd%23L43-L45_b7a0fac69945 a r:Fragment ;
+  r:start 43 ;
+  r:end 45 ;
+  r:sha256 "b7a0fac6994569da9b9e2caadcc9e655480a57dc2b74e70eb7fc9ee71dbf26c2" .
+
+src:frag_raw%2Fchapters%2F03-stability%2Emd%23L51-L51_c27d20590ec3 a r:Fragment ;
+  r:start 51 ;
+  r:end 51 ;
+  r:sha256 "c27d20590ec312afe4094a6ebdcaec37cb22b836d6fb972cb5a6977877e330de" .
+
+src:frag_raw%2Fchapters%2F03-stability%2Emd%23L61-L62_b4e2f2623460 a r:Fragment ;
+  r:start 61 ;
+  r:end 62 ;
+  r:sha256 "b4e2f26234604a527a91e810257795b4a883dc9a778fdd43a0a95236a6d5354d" .
+
+src:frag_raw%2Fchapters%2F03-stability%2Emd%23L61-L63_61c803797dc4 a r:Fragment ;
+  r:start 61 ;
+  r:end 63 ;
+  r:sha256 "61c803797dc4ffadf764b6cf03473898b5ec0f395b66d6b209532ad488448647" .
+
+src:frag_raw%2Fchapters%2F03-stability%2Emd%23L79-L79_5faf32e2dac9 a r:Fragment ;
+  r:start 79 ;
+  r:end 79 ;
+  r:sha256 "5faf32e2dac962b9dc31c3d41cf544890b4b86a4313d6bc8d55aa34eec50b662" .
+
+src:frag_raw%2Fchapters%2F04-roi%2Emd%23L110-L110_97779837c3be a r:Fragment ;
+  r:start 110 ;
+  r:end 110 ;
+  r:sha256 "97779837c3be91b565aa31756daaf663785b2c878dc0251b1509afda6154ec78" .
+
+src:frag_raw%2Fchapters%2F04-roi%2Emd%23L118-L127_49e62e6267d7 a r:Fragment ;
+  r:start 118 ;
+  r:end 127 ;
+  r:sha256 "49e62e6267d74bab487faf081e32347482ae22d4a1e043e5825faad0566b76b3" .
+
+src:frag_raw%2Fchapters%2F04-roi%2Emd%23L125-L127_cf426ae91928 a r:Fragment ;
+  r:start 125 ;
+  r:end 127 ;
+  r:sha256 "cf426ae919280ea4310a3c64856fc656d47b3310f6dfcae5fefbee8342ae5171" .
+
+src:frag_raw%2Fchapters%2F04-roi%2Emd%23L129-L129_85bb89e76414 a r:Fragment ;
+  r:start 129 ;
+  r:end 129 ;
+  r:sha256 "85bb89e764141a03ff2f64cb2bca3995ec13627d0655272a291e2865c25a5c69" .
+
+src:frag_raw%2Fchapters%2F04-roi%2Emd%23L129-L131_3e9165b3d9e6 a r:Fragment ;
+  r:start 129 ;
+  r:end 131 ;
+  r:sha256 "3e9165b3d9e666d6f076fc5af01230346bd3cbfc018ebe675396b29ee9828b85" .
+
+src:frag_raw%2Fchapters%2F04-roi%2Emd%23L131-L131_888525c8d319 a r:Fragment ;
+  r:start 131 ;
+  r:end 131 ;
+  r:sha256 "888525c8d319019d3eb792e9d5d8ce58370d105a30173c14dee931c8e482a22f" .
+
+src:frag_raw%2Fchapters%2F04-roi%2Emd%23L137-L137_e7f7a5fb401a a r:Fragment ;
+  r:start 137 ;
+  r:end 137 ;
+  r:sha256 "e7f7a5fb401a17a461921c689f4071cc34d3eb91c56bc28187ca04a10dd1264c" .
+
+src:frag_raw%2Fchapters%2F04-roi%2Emd%23L18-L20_bf2feef65465 a r:Fragment ;
+  r:start 18 ;
+  r:end 20 ;
+  r:sha256 "bf2feef65465f1469e03149e5b13f369ca9f37f6a7f8425343e31c5baaab2082" .
+
+src:frag_raw%2Fchapters%2F04-roi%2Emd%23L20-L20_9792b4a19da3 a r:Fragment ;
+  r:start 20 ;
+  r:end 20 ;
+  r:sha256 "9792b4a19da30f3d3c6300164ed776653cac93aa13bd5eeee8c989c131521099" .
+
+src:frag_raw%2Fchapters%2F04-roi%2Emd%23L26-L27_c264088b837d a r:Fragment ;
+  r:start 26 ;
+  r:end 27 ;
+  r:sha256 "c264088b837daacdeb2f9d04c2906c2a010a7bb15b0c7f94e9e7b1d5c38e9028" .
+
+src:frag_raw%2Fchapters%2F04-roi%2Emd%23L33-L37_d79fb74daf2f a r:Fragment ;
+  r:start 33 ;
+  r:end 37 ;
+  r:sha256 "d79fb74daf2f9941cfa636baee3ff809d099d519c591016a18c5caa72e660a5a" .
+
+src:frag_raw%2Fchapters%2F04-roi%2Emd%23L97-L110_94f11b815fa8 a r:Fragment ;
+  r:start 97 ;
+  r:end 110 ;
+  r:sha256 "94f11b815fa85f310a146eef7c2379f4891beb55c2bdd3a39c0dea3bd503c5f5" .
+
+src:frag_raw%2Fchapters%2F07-integration%2Emd%23L110-L113_f3b48976b9af a r:Fragment ;
+  r:start 110 ;
+  r:end 113 ;
+  r:sha256 "f3b48976b9af789d0cc426aa82ce214fa63a1fc5ac152cd5fcac17e6208b5b2f" .
+
+src:frag_raw%2Fchapters%2F07-integration%2Emd%23L111-L112_22a632070fe0 a r:Fragment ;
+  r:start 111 ;
+  r:end 112 ;
+  r:sha256 "22a632070fe03773c5cee8c55a6c61e2107ef5ff3ed7963057392e854523204a" .
+
+src:frag_raw%2Fchapters%2F08-substrate%2Emd%23L18-L18_d6f83ed3d7a5 a r:Fragment ;
+  r:start 18 ;
+  r:end 18 ;
+  r:sha256 "d6f83ed3d7a5ff26e416016eb818fb303b722aef63528cf2d9ed0ec1bc397a11" .
+
+src:frag_raw%2Fchapters%2F08-substrate%2Emd%23L18-L22_a6b03761152c a r:Fragment ;
+  r:start 18 ;
+  r:end 22 ;
+  r:sha256 "a6b03761152c76c99ef37adea4770e4460a62f1196a28e1edfa30332f74b0c32" .
+
+src:frag_raw%2Fchapters%2F08-substrate%2Emd%23L22-L22_890bc93c4cf9 a r:Fragment ;
+  r:start 22 ;
+  r:end 22 ;
+  r:sha256 "890bc93c4cf9ee1d486880aaf9ae955a104e48d796283836d91190a992f7b8f6" .
+
+src:frag_raw%2Fsources%2Emd%23L16-L16_e3f7c5a59335 a r:Fragment ;
+  r:start 16 ;
+  r:end 16 ;
+  r:sha256 "e3f7c5a593352c56ba0fe827ab05e2fa3342bdf5ba28ad40d117e855540b1cdc" .
+
+src:frag_raw%2Fsources%2Emd%23L17-L17_80815b79c237 a r:Fragment ;
+  r:start 17 ;
+  r:end 17 ;
+  r:sha256 "80815b79c237946cbcca1d2085c15d98376cee79f784bb2c56c46b27bd620b38" .
+
+src:frag_raw%2Fsources%2Emd%23L25-L25_ca8aa954dff1 a r:Fragment ;
+  r:start 25 ;
+  r:end 25 ;
+  r:sha256 "ca8aa954dff113fe5076d854d8341b6728e3444c2c5f5caffe6e29b9e71b1059" .
+
+src:frag_raw%2Fsources%2Emd%23L33-L34_de26664aee28 a r:Fragment ;
+  r:start 33 ;
+  r:end 34 ;
+  r:sha256 "de26664aee28187316a1a52e677f5c357fe1f9f302c5fe646e9a91372ebd3d88" .
+
+src:frag_raw%2Fsources%2Emd%23L58-L58_b164f54c3099 a r:Fragment ;
+  r:start 58 ;
+  r:end 58 ;
+  r:sha256 "b164f54c309908887a87a3be7d0c5986a91e33c92514509e2d31dc58887bf256" .
+
+src:frag_raw%2Fsources%2Emd%23L62-L62_ce7b07efbd9e a r:Fragment ;
+  r:start 62 ;
+  r:end 62 ;
+  r:sha256 "ce7b07efbd9e8e9b7be90d9f48962c4109af944ffacf6ad5d6c459834a79cabe" .
+
+src:frag_raw%2Fsources%2Emd%23L64-L64_8f03f22a617b a r:Fragment ;
+  r:start 64 ;
+  r:end 64 ;
+  r:sha256 "8f03f22a617b6338c3593fa6f562e7870119229ca65e8e7bfb8449ff78ecd90b" .
+
+src:frag_raw%2FSTATUS%2Emd%23L13-L13_79eb05692a0d a r:Fragment ;
+  r:start 13 ;
+  r:end 13 ;
+  r:sha256 "79eb05692a0d4014df558a629d6165a4c3cf3942bfa2b7d37fab67b878f484ba" .
+
+src:frag_raw%2FSTATUS%2Emd%23L22-L22_292919bc1690 a r:Fragment ;
+  r:start 22 ;
+  r:end 22 ;
+  r:sha256 "292919bc169049098f0cd18dd1e9a709ef0278c7f50c4fe867aa91489a6663c1" .
+
+src:frag_raw%2FSTATUS%2Emd%23L230-L230_ab87a914eac7 a r:Fragment ;
+  r:start 230 ;
+  r:end 230 ;
+  r:sha256 "ab87a914eac7daed2b94866c58967e43dc23db4c96d2f6468446e09e2dfebb4c" .
+
+src:frag_raw%2FSTATUS%2Emd%23L67-L67_b3a22431c43c a r:Fragment ;
+  r:start 67 ;
+  r:end 67 ;
+  r:sha256 "b3a22431c43ce6f4ef694f29b88af855bb010f87e370c9dbcc229cb2ee5b120a" .
+
+src:frag_raw%2FSTATUS%2Emd%23L75-L75_26e633cb9577 a r:Fragment ;
+  r:start 75 ;
+  r:end 75 ;
+  r:sha256 "26e633cb957761d22d979933c3b4777c401ab4797d91c169c5471d7b7a6cc58f" .

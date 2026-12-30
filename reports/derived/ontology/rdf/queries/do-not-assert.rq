@@ -1,0 +1,10 @@
+PREFIX r: <https://openllmwiki.yhyu13.org/vocab/>
+
+SELECT ?cardId ?status
+WHERE {
+  ?c a r:Claim ;
+     r:cardId ?cardId ;
+     r:status ?status .
+  FILTER (?status NOT IN ("verified", "conditional", "guard"))
+}
+ORDER BY ?cardId

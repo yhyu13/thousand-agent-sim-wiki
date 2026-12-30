@@ -1,0 +1,93 @@
+@prefix r: <https://openllmwiki.yhyu13.org/vocab/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+owl:Class rdfs:subClassOf rdfs:Class .
+owl:DatatypeProperty rdfs:subClassOf rdf:Property .
+owl:ObjectProperty rdfs:subClassOf rdf:Property .
+
+r:ClaimShape
+  a sh:NodeShape ;
+  sh:targetClass r:Claim ;
+  sh:property [
+    sh:path r:cardId ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minLength 3 ;
+  ] ;
+  sh:property [
+    sh:path r:claimText ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minLength 5 ;
+  ] ;
+  sh:property [
+    sh:path r:status ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:in ( "verified" "conditional" "guard" "refuted" "agnostic" "archived" ) ;
+  ] ;
+  sh:property [
+    sh:path r:scopeBoundary ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:minLength 10 ;
+  ] ;
+  sh:property [
+    sh:path r:falsifier ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:minLength 10 ;
+  ] ;
+  sh:property [
+    sh:path prov:wasDerivedFrom ;
+    sh:minCount 1 ;
+  ] ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "Reified Non-Assertion Law violation: non-truth_core r:Claim MUST NOT assert r:assertedTruth true or r:appliesTo." ;
+    sh:select """
+      PREFIX r: <https://openllmwiki.yhyu13.org/vocab/>
+      SELECT $this
+      WHERE {
+        $this r:status ?status .
+        FILTER (?status NOT IN ("verified", "conditional", "guard"))
+        { $this r:assertedTruth true . }
+        UNION
+        { $this r:appliesTo ?target . }
+      }
+    """ ;
+  ] .
+
+r:FragmentShape
+  a sh:NodeShape ;
+  sh:targetClass r:Fragment ;
+  sh:property [
+    sh:path r:start ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 1 ;
+    sh:lessThanOrEquals r:end ;
+  ] ;
+  sh:property [
+    sh:path r:end ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 1 ;
+  ] ;
+  sh:property [
+    sh:path r:sha256 ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:pattern "^[0-9a-f]{64}$" ;
+  ] .

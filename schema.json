@@ -1,0 +1,255 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_version": "2.0.0",
+  "title": "OpenLLMWikiSchema",
+  "definitions": {
+    "entity": {
+      "type": "object",
+      "required": [
+        "type",
+        "category",
+        "status",
+        "created",
+        "updated"
+      ],
+      "properties": {
+        "type": {
+          "const": "entity"
+        },
+        "category": {
+          "enum": [
+            "concept",
+            "architecture",
+            "pattern",
+            "tool",
+            "problem"
+          ]
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "enum": [
+            "provisional",
+            "solid",
+            "contested",
+            "archived"
+          ]
+        },
+        "created": {
+          "type": "string"
+        },
+        "updated": {
+          "type": "string"
+        },
+        "depends_on": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "contrasts_with": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "split_into": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "synthesis": {
+      "type": "object",
+      "required": [
+        "type",
+        "topic",
+        "entities",
+        "status",
+        "updated"
+      ],
+      "properties": {
+        "type": {
+          "const": "synthesis"
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 2
+        },
+        "entities": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 7,
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "enum": [
+            "provisional",
+            "solid",
+            "contested",
+            "archived"
+          ]
+        },
+        "updated": {
+          "type": "string"
+        }
+      }
+    },
+    "conclusion": {
+      "type": "object",
+      "required": [
+        "type",
+        "claim",
+        "status",
+        "confidence",
+        "scope_boundary",
+        "evidence_sources",
+        "evidence_hashes",
+        "related_entities",
+        "falsification_condition",
+        "strongest_dissent",
+        "debate_ref",
+        "updated"
+      ],
+      "properties": {
+        "type": {
+          "const": "conclusion"
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 90
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "conditional",
+            "guard",
+            "refuted",
+            "agnostic",
+            "archived"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "fact",
+            "high-inference",
+            "hypothesis"
+          ]
+        },
+        "scope_boundary": {
+          "type": "string",
+          "minLength": 10
+        },
+        "evidence_sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_hashes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "related_entities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "falsification_condition": {
+          "type": "string",
+          "minLength": 10
+        },
+        "strongest_dissent": {
+          "type": "string",
+          "minLength": 10
+        },
+        "debate_ref": {
+          "type": "string",
+          "pattern": "^debates/[a-z0-9._-]+\\.md$"
+        },
+        "updated": {
+          "type": "string"
+        },
+        "counterexample": {
+          "type": "string",
+          "minLength": 10
+        },
+        "agnostic_reason": {
+          "enum": [
+            "untested",
+            "forecast_hypothesis",
+            "contested_tie",
+            "insufficient_evidence"
+          ]
+        },
+        "decisive_test": {
+          "type": "string",
+          "minLength": 10
+        },
+        "lineage_parent": {
+          "type": "string"
+        },
+        "depends_on": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "contradicts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "supersedes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "superseded_by": {
+          "oneOf": [
+            { "type": "string" },
+            {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          ]
+        },
+        "applies_to": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "enforced_by": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": { "const": "refuted" }
+            }
+          },
+          "then": {
+            "required": ["counterexample"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": { "const": "agnostic" }
+            }
+          },
+          "then": {
+            "required": ["agnostic_reason", "decisive_test"]
+          }
+        }
+      ]
+    }
+  }
+}
