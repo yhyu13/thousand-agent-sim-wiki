@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "addon": "wiki-visualize",
+  "optional": true,
+  "core_dependency": false,
+  "views": {
+    "architecture": {
+      "enabled": true,
+      "status": "implemented",
+      "script": "skills/wiki-visualize/scripts/generate-architecture.mjs",
+      "output_dir": "reports/derived/architecture",
+      "output_files": [
+        "index.html",
+        "architecture.json"
+      ],
+      "source_layers": [
+        "design.md",
+        "schema.md",
+        "entity/",
+        "synthesis/",
+        "conclusion/",
+        "raw/ (path count only)"
+      ]
+    },
+    "ontology": {
+      "enabled": true,
+      "status": "implemented",
+      "script": "skills/wiki-visualize/scripts/generate-ontology.mjs",
+      "output_dir": "reports/derived/ontology",
+      "output_files": [
+        "index.html",
+        "ontology.json"
+      ],
+      "source_layers": [
+        "ontology-schema.json",
+        "schema.json",
+        "schema.md",
+        "entity/",
+        "synthesis/",
+        "conclusion/"
+      ]
+    },
+    "graphify": {
+      "enabled": false,
+      "status": "placeholder",
+      "adapter_doc": "skills/wiki-visualize/adapters/graphify/README.md",
+      "output_dir": "reports/derived/graphify",
+      "note": "No CLI dependency yet. Must not become source of truth."
+    }
+  }
+}

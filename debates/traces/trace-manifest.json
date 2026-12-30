@@ -1,0 +1,306 @@
+{
+  "schema_version": "2.1.0",
+  "trace_standard": "openllmwiki-pro-forum-trace-v1",
+  "zip_archive": "debates/traces/session-traces.zip",
+  "zip_size_bytes": 84770,
+  "zip_sha256": "2281ed60506672127078d41f921fa2d91fd0392304c1be3c71a210e086e35ada",
+  "receipt_count": 12,
+  "unique_session_count": 3,
+  "total_tokens_across_sessions": 4063055,
+  "sessions": [
+    {
+      "conversation_id": "023fef0f-38d1-4fd7-8833-e021cb1ac6c5",
+      "seat_roles": [
+        "counsel"
+      ],
+      "exact_host_models": [
+        "gemini-4-hydrogen-tiered-high"
+      ],
+      "model_tier": "flash",
+      "model_label": "gemini-4-hydrogen-tiered-high (flash)",
+      "planner_turns": 13,
+      "jsonl_events": 31,
+      "input_tokens": 211225,
+      "cache_read_tokens": 1581222,
+      "output_tokens": 40365,
+      "total_tokens": 1832812,
+      "first_step_utc": "2026-12-30T05:18:29Z",
+      "last_step_utc": "2026-12-30T05:21:01Z",
+      "zip_archive": "debates/traces/session-traces.zip",
+      "zip_entry": "counsel--023fef0f-38d1-4fd7-8833-e021cb1ac6c5.transcript.jsonl",
+      "trace_uri": "debates/traces/session-traces.zip#counsel--023fef0f-38d1-4fd7-8833-e021cb1ac6c5.transcript.jsonl",
+      "archived_jsonl_bytes": 75760,
+      "archived_jsonl_sha256": "279f918e291d20f53424bb6ad841c30ce451875ad7388b38fe0bb0ec468ee2a7",
+      "adjudicated_cards": [
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/checkpoint-atomic-clean-guard--refuted",
+          "debate_receipt": "debates/checkpoint-atomic-clean-guard--refuted.md",
+          "verdict_status": "refuted"
+        },
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/checkpoint-atomic-clean-guard",
+          "debate_receipt": "debates/checkpoint-atomic-clean-guard.md",
+          "verdict_status": "guard"
+        },
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/deterministic-world-llm-patch",
+          "debate_receipt": "debates/deterministic-world-llm-patch.md",
+          "verdict_status": "conditional"
+        },
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/focal-tiering-cost-leverage--agnostic",
+          "debate_receipt": "debates/focal-tiering-cost-leverage--agnostic.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/focal-tiering-cost-leverage",
+          "debate_receipt": "debates/focal-tiering-cost-leverage.md",
+          "verdict_status": "conditional"
+        },
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/memory-ttl-pruning-bound--refuted",
+          "debate_receipt": "debates/memory-ttl-pruning-bound--refuted.md",
+          "verdict_status": "refuted"
+        },
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/memory-ttl-pruning-bound",
+          "debate_receipt": "debates/memory-ttl-pruning-bound.md",
+          "verdict_status": "conditional"
+        },
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/mock-substrate-vs-live-llm-guard",
+          "debate_receipt": "debates/mock-substrate-vs-live-llm-guard.md",
+          "verdict_status": "guard"
+        },
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/sim-1000x30-inject-parity",
+          "debate_receipt": "debates/sim-1000x30-inject-parity.md",
+          "verdict_status": "conditional"
+        },
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/social-emergence-fidelity-boundary--refuted",
+          "debate_receipt": "debates/social-emergence-fidelity-boundary--refuted.md",
+          "verdict_status": "refuted"
+        },
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/social-emergence-fidelity-boundary",
+          "debate_receipt": "debates/social-emergence-fidelity-boundary.md",
+          "verdict_status": "conditional"
+        },
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/unverified-10k-multi-month-scale",
+          "debate_receipt": "debates/unverified-10k-multi-month-scale.md",
+          "verdict_status": "refuted"
+        }
+      ]
+    },
+    {
+      "conversation_id": "6d8ee55b-45ca-4e44-a090-bd87f9f260ce",
+      "seat_roles": [
+        "judge"
+      ],
+      "exact_host_models": [
+        "gemini-helium-tiered-xhigh"
+      ],
+      "model_tier": "pro",
+      "model_label": "gemini-helium-tiered-xhigh (pro)",
+      "planner_turns": 7,
+      "jsonl_events": 24,
+      "input_tokens": 199274,
+      "cache_read_tokens": 800695,
+      "output_tokens": 28237,
+      "total_tokens": 1028206,
+      "first_step_utc": "2026-12-30T05:31:32Z",
+      "last_step_utc": "2026-12-30T05:33:04Z",
+      "zip_archive": "debates/traces/session-traces.zip",
+      "zip_entry": "judge--6d8ee55b-45ca-4e44-a090-bd87f9f260ce.transcript.jsonl",
+      "trace_uri": "debates/traces/session-traces.zip#judge--6d8ee55b-45ca-4e44-a090-bd87f9f260ce.transcript.jsonl",
+      "archived_jsonl_bytes": 74736,
+      "archived_jsonl_sha256": "0e3cc137950e70282f1e68b3eae65a216ec652368006dcd3e681277d1383e5f6",
+      "adjudicated_cards": [
+        {
+          "seat": "judge",
+          "target_card": "conclusion/checkpoint-atomic-clean-guard--refuted",
+          "debate_receipt": "debates/checkpoint-atomic-clean-guard--refuted.md",
+          "verdict_status": "refuted"
+        },
+        {
+          "seat": "judge",
+          "target_card": "conclusion/checkpoint-atomic-clean-guard",
+          "debate_receipt": "debates/checkpoint-atomic-clean-guard.md",
+          "verdict_status": "guard"
+        },
+        {
+          "seat": "judge",
+          "target_card": "conclusion/deterministic-world-llm-patch",
+          "debate_receipt": "debates/deterministic-world-llm-patch.md",
+          "verdict_status": "conditional"
+        },
+        {
+          "seat": "judge",
+          "target_card": "conclusion/focal-tiering-cost-leverage--agnostic",
+          "debate_receipt": "debates/focal-tiering-cost-leverage--agnostic.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "judge",
+          "target_card": "conclusion/focal-tiering-cost-leverage",
+          "debate_receipt": "debates/focal-tiering-cost-leverage.md",
+          "verdict_status": "conditional"
+        },
+        {
+          "seat": "judge",
+          "target_card": "conclusion/memory-ttl-pruning-bound--refuted",
+          "debate_receipt": "debates/memory-ttl-pruning-bound--refuted.md",
+          "verdict_status": "refuted"
+        },
+        {
+          "seat": "judge",
+          "target_card": "conclusion/memory-ttl-pruning-bound",
+          "debate_receipt": "debates/memory-ttl-pruning-bound.md",
+          "verdict_status": "conditional"
+        },
+        {
+          "seat": "judge",
+          "target_card": "conclusion/mock-substrate-vs-live-llm-guard",
+          "debate_receipt": "debates/mock-substrate-vs-live-llm-guard.md",
+          "verdict_status": "guard"
+        },
+        {
+          "seat": "judge",
+          "target_card": "conclusion/sim-1000x30-inject-parity",
+          "debate_receipt": "debates/sim-1000x30-inject-parity.md",
+          "verdict_status": "conditional"
+        },
+        {
+          "seat": "judge",
+          "target_card": "conclusion/social-emergence-fidelity-boundary--refuted",
+          "debate_receipt": "debates/social-emergence-fidelity-boundary--refuted.md",
+          "verdict_status": "refuted"
+        },
+        {
+          "seat": "judge",
+          "target_card": "conclusion/social-emergence-fidelity-boundary",
+          "debate_receipt": "debates/social-emergence-fidelity-boundary.md",
+          "verdict_status": "conditional"
+        },
+        {
+          "seat": "judge",
+          "target_card": "conclusion/unverified-10k-multi-month-scale",
+          "debate_receipt": "debates/unverified-10k-multi-month-scale.md",
+          "verdict_status": "refuted"
+        }
+      ]
+    },
+    {
+      "conversation_id": "a570546e-1a99-4980-acba-f1b22491f83c",
+      "seat_roles": [
+        "prosecutor"
+      ],
+      "exact_host_models": [
+        "gemini-helium-tiered-xhigh"
+      ],
+      "model_tier": "pro",
+      "model_label": "gemini-helium-tiered-xhigh (pro)",
+      "planner_turns": 8,
+      "jsonl_events": 26,
+      "input_tokens": 212527,
+      "cache_read_tokens": 936352,
+      "output_tokens": 53158,
+      "total_tokens": 1202037,
+      "first_step_utc": "2026-12-30T05:26:03Z",
+      "last_step_utc": "2026-12-30T05:29:01Z",
+      "zip_archive": "debates/traces/session-traces.zip",
+      "zip_entry": "prosecutor--a570546e-1a99-4980-acba-f1b22491f83c.transcript.jsonl",
+      "trace_uri": "debates/traces/session-traces.zip#prosecutor--a570546e-1a99-4980-acba-f1b22491f83c.transcript.jsonl",
+      "archived_jsonl_bytes": 72004,
+      "archived_jsonl_sha256": "8111386b33f0a57fb7d729d75ca0e1c221f8cff24d888ff2fb5fd86cd58e7aff",
+      "adjudicated_cards": [
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/checkpoint-atomic-clean-guard--refuted",
+          "debate_receipt": "debates/checkpoint-atomic-clean-guard--refuted.md",
+          "verdict_status": "refuted"
+        },
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/checkpoint-atomic-clean-guard",
+          "debate_receipt": "debates/checkpoint-atomic-clean-guard.md",
+          "verdict_status": "guard"
+        },
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/deterministic-world-llm-patch",
+          "debate_receipt": "debates/deterministic-world-llm-patch.md",
+          "verdict_status": "conditional"
+        },
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/focal-tiering-cost-leverage--agnostic",
+          "debate_receipt": "debates/focal-tiering-cost-leverage--agnostic.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/focal-tiering-cost-leverage",
+          "debate_receipt": "debates/focal-tiering-cost-leverage.md",
+          "verdict_status": "conditional"
+        },
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/memory-ttl-pruning-bound--refuted",
+          "debate_receipt": "debates/memory-ttl-pruning-bound--refuted.md",
+          "verdict_status": "refuted"
+        },
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/memory-ttl-pruning-bound",
+          "debate_receipt": "debates/memory-ttl-pruning-bound.md",
+          "verdict_status": "conditional"
+        },
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/mock-substrate-vs-live-llm-guard",
+          "debate_receipt": "debates/mock-substrate-vs-live-llm-guard.md",
+          "verdict_status": "guard"
+        },
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/sim-1000x30-inject-parity",
+          "debate_receipt": "debates/sim-1000x30-inject-parity.md",
+          "verdict_status": "conditional"
+        },
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/social-emergence-fidelity-boundary--refuted",
+          "debate_receipt": "debates/social-emergence-fidelity-boundary--refuted.md",
+          "verdict_status": "refuted"
+        },
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/social-emergence-fidelity-boundary",
+          "debate_receipt": "debates/social-emergence-fidelity-boundary.md",
+          "verdict_status": "conditional"
+        },
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/unverified-10k-multi-month-scale",
+          "debate_receipt": "debates/unverified-10k-multi-month-scale.md",
+          "verdict_status": "refuted"
+        }
+      ]
+    }
+  ]
+}

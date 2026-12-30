@@ -1,0 +1,146 @@
+{
+  "version": 2,
+  "$comment": "千人级 AI 模拟（bw-town / thousand-agent-sim-v2）规范名词词库。抽取 entity 与编制盲审档案时必须对照此表归一别名。",
+  "terms": [
+    {
+      "canonical": "deterministic-world-substrate",
+      "display": "确定性世界底座 (Deterministic World Substrate)",
+      "aliases": [
+        "确定性世界层",
+        "Deterministic World",
+        "FNV-1a 派生链",
+        "种子派生纯函数",
+        "路线 B 骨架"
+      ],
+      "category": "architecture"
+    },
+    {
+      "canonical": "focal-activation",
+      "display": "焦点激活与认知分层 (Focal Activation / Tiered Routing)",
+      "aliases": [
+        "焦点激活",
+        "激活概率",
+        "T0/T1/T2 认知分层",
+        "Two-Tier 路由",
+        "360 行走代理上限"
+      ],
+      "category": "pattern"
+    },
+    {
+      "canonical": "full-llm-cognition",
+      "display": "全量 LLM 认知架构 (Full-LLM Cognition)",
+      "aliases": [
+        "全 LLM 认知",
+        "路线 A",
+        "Full-LLM",
+        "全员每步调用 LLM"
+      ],
+      "category": "architecture"
+    },
+    {
+      "canonical": "patch-validation-gateway",
+      "display": "补丁校验网关 (Patch Validation Gateway)",
+      "aliases": [
+        "输出即补丁",
+        "schema 校验",
+        "对象级补丁",
+        "Game Master 校验",
+        "validate_patch"
+      ],
+      "category": "pattern"
+    },
+    {
+      "canonical": "invariant-watchdog-rollback",
+      "display": "不变量看门狗与回滚 (Invariant Watchdog & Rollback)",
+      "aliases": [
+        "不变量看门狗",
+        "Supervisor.check",
+        "自动回滚",
+        "体面停机",
+        "跨干预不变量"
+      ],
+      "category": "pattern"
+    },
+    {
+      "canonical": "checkpoint-deterministic-replay",
+      "display": "检查点与确定性重放 (Checkpoint & Deterministic Replay)",
+      "aliases": [
+        "检查点",
+        "CheckpointStore",
+        "fork 续跑",
+        "冷重启 --resume",
+        "world_hash",
+        "final_hash"
+      ],
+      "category": "pattern"
+    },
+    {
+      "canonical": "memory-ttl-pruning",
+      "display": "记忆流 TTL 剪枝与检索限额 (Memory Stream TTL Pruning)",
+      "aliases": [
+        "记忆剪枝",
+        "--memory-ttl",
+        "30 天过期",
+        "检索 top-k",
+        "记忆流膨胀"
+      ],
+      "category": "pattern"
+    },
+    {
+      "canonical": "namespace-stable-id",
+      "display": "命名空间稳定 ID (Namespace-Stable Agent ID)",
+      "aliases": [
+        "命名空间 ID",
+        "role-001",
+        "爆炸半径隔离",
+        "去全局计数器"
+      ],
+      "category": "concept"
+    },
+    {
+      "canonical": "rate-limit-circuit-breaker",
+      "display": "限流退避与熔断器 (Rate-Limit Backoff & Circuit Breaker)",
+      "aliases": [
+        "限流三件套",
+        "指数退避",
+        "熔断器",
+        "半开探针",
+        "429 spend-cap"
+      ],
+      "category": "pattern"
+    },
+    {
+      "canonical": "idle-pause-trap",
+      "display": "空闲暂停静默杀手 (Idle-Pause Silent Killer)",
+      "aliases": [
+        "空闲暂停陷阱",
+        "stop inactive worlds",
+        "IDLE_WORLD_TIMEOUT",
+        "5 分钟暂停"
+      ],
+      "category": "problem"
+    },
+    {
+      "canonical": "hallucination-cascade",
+      "display": "幻觉级联与提示注入污染 (Hallucination Cascade & Memory Injection)",
+      "aliases": [
+        "幻觉级联",
+        "多输出流不一致",
+        "记忆注入",
+        "不可信数据边界"
+      ],
+      "category": "problem"
+    },
+    {
+      "canonical": "mock-optimism-bias",
+      "display": "Mock 基准乐观偏差 (Mock Substrate Optimism Bias)",
+      "aliases": [
+        "三重乐观偏差",
+        "MockLLM",
+        "教学 mock",
+        "CJK token 粗估"
+      ],
+      "category": "problem"
+    }
+  ]
+}

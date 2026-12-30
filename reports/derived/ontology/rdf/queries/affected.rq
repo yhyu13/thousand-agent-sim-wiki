@@ -1,0 +1,16 @@
+PREFIX r: <https://openllmwiki.yhyu13.org/vocab/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+SELECT DISTINCT ?cardId ?status ?rawPath
+WHERE {
+  ?src a r:Source ;
+       r:rawPath ?rawPath .
+  ?seed a r:Claim ;
+        prov:wasDerivedFrom ?src .
+  ?claim (r:requires)* ?seed ;
+         a r:Claim ;
+         r:cardId ?cardId ;
+         r:status ?status .
+  FILTER (?status != "archived")
+}
+ORDER BY ?rawPath ?cardId

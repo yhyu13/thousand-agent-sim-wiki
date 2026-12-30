@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_version": "2.0.0",
+  "title": "YuHang-OpenLLMWiki Dual-Zone Epistemic Operational Ontology Schema",
+  "description": "Declarative Object Types, Dual Epistemic Zones (Primary Truth Core vs. Auxiliary Do-Not-Assert Ledger), Typed Edges, and SHACL-style Executable Graph Invariants compiled deterministically from canonical Markdown cards and 3-seat Pro-Forum debate receipts (zero LLM, single source of truth).",
+  "object_types": [
+    "entity",
+    "synthesis",
+    "conclusion"
+  ],
+  "epistemic_zones": {
+    "truth_core": {
+      "statuses": [
+        "verified",
+        "conditional",
+        "guard"
+      ],
+      "assertable": true,
+      "description": "Primary Truth Core: empirically verified facts, scope-bounded conditional truths, and normative operational guards eligible for direct assertion and enforcement."
+    },
+    "auxiliary": {
+      "statuses": [
+        "refuted",
+        "agnostic"
+      ],
+      "assertable": false,
+      "do_not_assert": true,
+      "description": "Auxiliary Epistemic Ledger: proven-false dead ends (refuted) and unproven forecasts/hypotheses (agnostic) preserved strictly as reified non-assertable claims."
+    },
+    "archived": {
+      "statuses": [
+        "archived"
+      ],
+      "assertable": false,
+      "description": "Retired duplicate or schema-obsolete lifecycle cards (never asserted)."
+    }
+  },
+  "typed_edges": {
+    "depends_on": {
+      "from": ["entity", "conclusion"],
+      "to": ["entity", "conclusion"],
+      "acyclic": true,
+      "description": "Prerequisite concept or premise claim that must hold for the source card to remain valid."
+    },
+    "contrasts_with": {
+      "from": ["entity"],
+      "to": ["entity"],
+      "acyclic": false,
+      "description": "Explicit boundary/disambiguation edge between easily confused concepts."
+    },
+    "split_into": {
+      "from": ["entity"],
+      "to": ["entity"],
+      "acyclic": true,
+      "description": "Concept refinement lineage when a broad archived entity splits into sharper canonical entities."
+    },
+    "related_entities": {
+      "from": ["conclusion"],
+      "to": ["entity"],
+      "acyclic": false,
+      "description": "Domain concept binding linking a conclusion card to the canonical entity cards it characterizes."
+    },
+    "includes_entity": {
+      "from": ["synthesis"],
+      "to": ["entity"],
+      "acyclic": false,
+      "description": "Synthesis composition edge grouping 3..7 related canonical entities under a unified topic map."
+    },
+    "contradicts": {
+      "from": ["conclusion"],
+      "to": ["conclusion"],
+      "acyclic": false,
+      "description": "Logical/empirical conflict edge; no two truth_core conclusions may coexist across a contradicts edge."
+    },
+    "supersedes": {
+      "from": ["conclusion"],
+      "to": ["conclusion"],
+      "acyclic": true,
+      "description": "Append-only belief revision edge pointing from a posterior claim to the refuted/agnostic/archived prior claim it replaces."
+    },
+    "superseded_by": {
+      "from": ["conclusion"],
+      "to": ["conclusion"],
+      "acyclic": true,
+      "description": "Inverse pointer on a refuted/agnostic/archived prior claim naming its posterior replacement."
+    },
+    "applies_to": {
+      "from": ["conclusion"],
+      "to": ["external_target"],
+      "pattern": "^(repo:[a-z0-9._-]+|host:[a-z0-9._-]+|skill:[a-z0-9._-]+|project:[a-z0-9._-]+)$",
+      "description": "Operational binding from a truth_core conclusion to the live repository, host, skill, or project it constrains."
+    },
+    "enforced_by": {
+      "from": ["conclusion"],
+      "to": ["enforcement_hook"],
+      "pattern": "^(repo:[a-z0-9._-]+/.+|scripts/.+|bin/.+|manual:[a-z0-9._-]+)$",
+      "description": "Executable checker script or explicit manual gate enforcing a truth_core conclusion at runtime/CI."
+    }
+  },
+  "invariants": [
+    {
+      "id": "ONTO-01",
+      "severity": "error",
+      "rule": "Every internal typed edge target (depends_on, contrasts_with, split_into, related_entities, includes_entity, contradicts, supersedes, superseded_by) must resolve to an existing canonical card ID and match allowed (fromType -> toType) endpoint kinds."
+    },
+    {
+      "id": "ONTO-02",
+      "severity": "error",
+      "rule": "No two truth_core conclusions (verified, conditional, guard) may be linked by a contradicts edge."
+    },
+    {
+      "id": "ONTO-03",
+      "severity": "error",
+      "rule": "No truth_core conclusion may depends_on a non-truth_core conclusion (refuted, agnostic, archived) or an archived entity, nor reference an archived entity via related_entities."
+    },
+    {
+      "id": "ONTO-04",
+      "severity": "error",
+      "rule": "depends_on and supersedes/superseded_by must be acyclic and symmetric: if A supersedes B, B cannot remain in truth_core (nor solid) and any superseded_by on B must point to A."
+    },
+    {
+      "id": "ONTO-05",
+      "severity": "error",
+      "rule": "applies_to and enforced_by must match typed URI patterns; local relative enforced_by scripts (scripts/..., bin/...) must exist on disk."
+    },
+    {
+      "id": "ONTO-06",
+      "severity": "error",
+      "rule": "In strictV2 mode (schema_version 2.0.0), conclusion status must belong to v2 taxonomy (verified, conditional, guard, refuted, agnostic, archived); legacy v1 statuses (solid, provisional, contested) are rejected."
+    },
+    {
+      "id": "ONTO-07",
+      "severity": "error",
+      "rule": "In strictV2 mode, every non-archived conclusion must reference an existing debate_ref (debates/<slug>.md) with 3 non-empty pairwise-distinct seat run IDs (counsel_run_id, prosecutor_run_id, judge_run_id), matching verdict_status, and matching target_card (or lineage_parent when split)."
+    },
+    {
+      "id": "ONTO-08",
+      "severity": "error",
+      "rule": "Epistemic zone purity in strictV2: verified/conditional conclusions cannot have confidence=hypothesis; refuted requires counterexample (>=10 chars); agnostic requires valid agnostic_reason and decisive_test (>=10 chars); refuted/agnostic/archived cannot declare applies_to or enforced_by."
+    }
+  ]
+}
