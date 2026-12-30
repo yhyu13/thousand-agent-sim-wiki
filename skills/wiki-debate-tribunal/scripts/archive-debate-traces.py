@@ -24,6 +24,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import zipfile
@@ -362,6 +363,25 @@ def verify_wiki_traces(wiki_root: Path) -> dict:
             if fm.get(f"{seat}_trace") != s["trace_uri"]:
                 errors.append(f"{rf.name}: {seat}_trace '{fm.get(f'{seat}_trace')}' != '{s['trace_uri']}'")
 
+    git_top = subprocess.run(
+        ["git", "-C", str(wiki_root), "rev-parse", "--show-toplevel"],
+        capture_output=True,
+        text=True,
+    )
+    if git_top.returncode == 0:
+        rel_zip = "debates/traces/session-traces.zip"
+        ignored = subprocess.run(
+            ["git", "-C", str(wiki_root), "check-ignore", "-q", rel_zip],
+            capture_output=True,
+        )
+        if ignored.returncode == 0:
+            tracked = subprocess.run(
+                ["git", "-C", str(wiki_root), "ls-files", "--error-unmatch", rel_zip],
+                capture_output=True,
+            )
+            if tracked.returncode != 0:
+                errors.append(f"session-traces.zip is ignored by .gitignore: {zip_path}")
+
     return {
         "ok": len(errors) == 0,
         "wiki_root": str(wiki_root),
@@ -414,7 +434,18 @@ def run_self_test() -> None:
         assert not ver_bad["ok"], "Failed to catch tampered zip_sha256"
         mp.write_text(orig_m, encoding="utf-8")
 
-        # Fault 2: Inject secret token -> archive MUST fail
+        # Fault 2: .gitignore ignores session-traces.zip without negation -> verify MUST fail
+        subprocess.run(["git", "-C", str(wiki), "init", "-q"], check=True)
+        (wiki / ".gitignore").write_text("*.zip\n", encoding="utf-8")
+        ver_ign = verify_wiki_traces(wiki)
+        assert not ver_ign["ok"] and any("ignored by .gitignore" in e for e in ver_ign["errors"]), (
+            f"Failed to catch .gitignore-ignored session-traces.zip: {ver_ign}"
+        )
+        (wiki / ".gitignore").write_text("*.zip\n!debates/traces/session-traces.zip\n", encoding="utf-8")
+        ver_neg = verify_wiki_traces(wiki)
+        assert ver_neg["ok"], f"Expected .gitignore negation to pass: {ver_neg}"
+
+        # Fault 3: Inject secret token -> archive MUST fail
         (brain / u1 / ".system_generated" / "logs" / "transcript.jsonl").write_text(
             json.dumps({"step_index": 1, "token": "ghp_" + ("a" * 32)}) + "\n", encoding="utf-8"
         )
@@ -425,7 +456,7 @@ def run_self_test() -> None:
             caught_secret = "SECRET_LEAK_DETECTED" in str(e)
         assert caught_secret, "Failed to reject leaked secret token"
 
-        print("PASS: archive-debate-traces self-test (healthy=pass, 2/2 faults killed)")
+        print("PASS: archive-debate-traces self-test (healthy=pass, 3/3 faults killed)")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
